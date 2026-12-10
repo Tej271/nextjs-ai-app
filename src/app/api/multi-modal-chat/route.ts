@@ -1,12 +1,12 @@
 import {UIMessage, streamText, convertToModelMessages, createUIMessageStreamResponse, toUIMessageStream } from "ai";
-import { groq } from "@ai-sdk/groq";
+import { google } from "@ai-sdk/google";
 
 export async function POST(req: Request){
     try{
         const {messages} : {messages: UIMessage[]} = await req.json();
 
         const result = streamText({
-            model: groq("qwen/qwen3.8-27b"),
+            model: google("gemini-3.5-flash-lite"),
             messages: await convertToModelMessages(messages),
         });
 
