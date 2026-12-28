@@ -44,7 +44,7 @@ export async function POST(req: Request) {
       {
         requestInit : {
           headers: {
-            Authorization: "Bearer mm_srv_a--yIBpuRnHY1NlxCce5zKRCnJzB5mUmLP9x0ElmZYQ9a93b1c4"
+            Authorization: `Bearer ${process.env.MOCK_MCP_AUTH_KEY}`
           }
         }
       }
